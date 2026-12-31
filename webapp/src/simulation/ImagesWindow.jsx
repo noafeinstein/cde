@@ -1,7 +1,8 @@
 // The window of a simulation's images (imagesWindow.js): those of the run shown in the simulation, its input next to its
 // output, as large as the window. It covers the page it's in.
 // Under its caption, one toolbar for the image selected: its viewer puts its tools there, its analysis under the images
-// and its values in the last line (`outside`). The input is large, small on the left, or folded in a strip along the side.
+// and its values in the last line (`outside`). `Images` is this window, large; `PanelImages` the simulation's panel, small: what
+// changes in the image viewer must work in both (README.md). The input is large, small on the left, or folded in a strip along the side.
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Button, Spinner } from "@blueprintjs/core";
@@ -77,10 +78,11 @@ export const ImagesPage = ({ view, project, commit, config, palette, look, onCon
   </div>;
 };
 
-// the viewer's names of its icons
-const icons = Object.fromEntries(Object.entries({
+// The viewer's icons in this screen's look, by the viewer's names. A tool without one here would show the viewer's own:
+// __tests__/imageTools.test.jsx says which ones miss
+export const icons = Object.fromEntries(Object.entries({
   'split-columns': 'side_by_side', 'drag-handle-vertical': 'wipe', media: 'single', contrast: 'difference',
-  comparison: 'compare_with', document: 'compare_with', exchange: 'swap', 'eye-off': 'blind', 'eye-open': 'blind',
+  comparison: 'compare_with', document: 'compare_with', exchange: 'swap', 'swap-horizontal': 'swap', 'eye-off': 'blind', 'eye-open': 'blind',
   detection: 'regions', flash: 'adjust', clipped: 'burned', numerical: 'values', 'timeline-area-chart': 'histogram',
   search: 'zoom', 'actual-size': 'actual_size', duplicate: 'copy', 'key-command': 'keyboard', fullscreen: 'screen',
   sensor: 'sensor', 'region-diffs': 'region_diffs', 'region-presets': 'eye', 'timeline-line-chart': 'profile', th: 'table',

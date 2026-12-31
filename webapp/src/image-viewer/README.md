@@ -678,6 +678,9 @@ npm run e2e -- e2e/images.spec.js   # after npm run build: the viewer in QA-Boar
 The viewer must not import anything from QA-Board: QA-Board adapts it in `webapp/src/viewers/images/`
 (`QaboardImageViewer.jsx`: runs, image servers, pixel values, regions of interest).
 
+QA-Board also shows the tools in its own places (`outside`), in the simulation of a run: a small panel and a large window. When you add
+or change a tool, handle both: the steps are in `webapp/src/simulation/README.md`.
+
 ### Publishing
 1. Bump `version` in `src/image-viewer/package.json` ([semver](https://semver.org/): a new major for any breaking
    change of the props), and note the changes in QA-Board's release notes.

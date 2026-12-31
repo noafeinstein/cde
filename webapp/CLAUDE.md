@@ -140,6 +140,8 @@ loaded lazily, and their CSS doesn't leak: other apps, `qa mcp`'s app and the pl
   batch of the commit (`sim-<input>-<run>`), whose runs are the history. The page's header is then about that run (`RunHeader.jsx`).
   Its look (`--sim-*` in `simulation.css`, `clean.css`: a second one by day) also covers the sidebar and header while it's open
   (`chrome.css`), and by day the sidebar's icons (`PixelIcons.jsx`: a new entry of the commit page needs its drawing).
+- **The image viewer's features show in the simulation too**, in its small Images panel and in its large images' window. When you add or change
+  one in `image-viewer/`, handle both: the steps are in `simulation/README.md`, and `npx vitest run src/simulation src/image-viewer` says what misses.
 - **File types** the viewers recognize: `viewers/fileTypes.js`.
 - **Run tests / tuning** (`components/tuning/`): the values to try have one model, `model.js`, and the form is filled from
   elsewhere only through `prefill.js`. What describes the input (crops, ROIs) isn't a parameter: `input_like` in `analysis.js`, `describes_input` in `utils/runArea.js`.

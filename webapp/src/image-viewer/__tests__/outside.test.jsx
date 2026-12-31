@@ -47,6 +47,26 @@ describe('outside', () => {
     expect(outside.analysis.querySelector('.qiv-analysis')).toBeNull();
   });
 
+  // A tool added to the toolbar only would be missing in apps that place the tools themselves
+  it.each([
+    ['two images', {}],
+    ['their difference', { defaultMode: 'difference' }],
+    ['three images', { more: ['/input.png'] }],
+  ])('has all the tools of the toolbar: %s', async (_, props) => {
+    const outside = place();
+    const compareWith = [{ id: 'one', image: { url: '/one.png' }, label: 'one.png' }];
+    const both = { image: '/new.png', reference: '/reference.png', compareWith, ...props };
+    const { container } = render(<><div id="toolbar"><ImageViewer {...both}/></div><div id="outside"><ImageViewer {...both} outside={outside}/></div></>);
+    await act(async () => {});
+    const icons = (...elements) => new Set(elements.flatMap(element => [...element.querySelectorAll('[data-icon]')].map(icon => icon.dataset.icon)));
+    // what shows otherwise there: the regions have two buttons, and the values under the pointer always show
+    const elsewhere = ['detection', 'properties'];
+    const wanted = [...icons(container.querySelector('#toolbar .qiv-toolbar'))].filter(icon => !elsewhere.includes(icon));
+    expect(wanted.length).toBeGreaterThan(8);
+    const placed = icons(outside.tools, container.querySelector('#outside .qiv-header'));
+    expect(wanted.filter(icon => !placed.has(icon)), 'tools of the toolbar that tool_groups (ImageViewer.jsx) lacks').toEqual([]);
+  });
+
   it("keeps the tools that need two images, off, when there's one", async () => {
     const outside = place();
     render(<ImageViewer image="/new.png" outside={outside}/>);

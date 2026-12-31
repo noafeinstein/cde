@@ -460,7 +460,7 @@ export interface ImageViewerProps {
    * panel, instead of around its images, e.g. one toolbar for the viewer selected. null: they don't show. Not in the viewer's own full
    * screen: with `fullScreen`, the app's page goes full screen instead, with `f`: the app has its own button
    */
-  outside?: { tools: Element | null; values: Element | null; analysis: Element | null; icons?: Record<string, ReactNode>; gap?: number; evenly?: boolean; tileColors?: { color: string; textColor: string }[]; onStageSize?: (width: number, height: number) => void; showRegions?: false | 'presets' | 'differences'; onShowRegionsChange?: (show: false | 'presets' | 'differences') => void; fullScreen?: { on: boolean; onChange: (on: boolean) => Promise<void> | void } } | null;
+  outside?: { tools: Element | null; values: Element | null; analysis: Element | null; icons?: Record<string, ReactNode>; gap?: number; evenly?: boolean; tileColors?: { color: string; textColor: string }[]; onStageSize?: (width: number, height: number) => void; showRegions?: false | 'presets' | 'differences'; onShowRegionsChange?: (show: false | 'presets' | 'differences') => void; sensor?: { place?: (element: Element | null) => void; element?: Element | null; open?: boolean; onOpenChange?: (open: boolean) => void }; fullScreen?: { on: boolean; onChange: (on: boolean) => Promise<void> | void } } | null;
 
   /** Other images users can compare the image with instead of the reference, e.g. its ground truth: picked in the "vs" menu */
   compareWith?: CompareWithItem[];

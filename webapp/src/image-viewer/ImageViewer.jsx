@@ -1408,6 +1408,8 @@ export const ImageViewer = ({
   />;
 
   // The tools: in a toolbar above the images, or in groups with their captions (`outside`)
+  // Each is defined once, here, then placed twice: in `tool_groups` for apps that give `outside`, and in the toolbar at the end
+  // of the component. Put a new one in both, with a `caption()`: a test compares them (__tests__/outside.test.jsx)
   const caption = text => out ? text : undefined;
   const mode_picker = <Segmented label="Compare" options={n_way ? N_WAY_MODES : MODES} value={mode} onChange={pickMode} disabled={!comparing && !n_way} />;
   const compare_with_picker = <span className="qiv-group qiv-compare-with">
